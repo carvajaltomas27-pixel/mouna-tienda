@@ -135,6 +135,8 @@ img { display: block; }
   transition: border-color 0.18s ease, opacity 0.18s ease;
 }
 .mn-add:hover { border-bottom-color: #9B2A18; opacity: 0.72; }
+.mn-price-ask { font-size: 14px; letter-spacing: 0.04em; }
+a.mn-add { text-decoration: none; }
 
 /* Footer */
 .mn-footer { border-top: 1px solid rgba(90,80,68,0.16); margin-top: 20px; }

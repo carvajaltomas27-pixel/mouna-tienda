@@ -23,9 +23,9 @@ const SECTIONS = [
     short: 'Infusiones',
     note: 'Para despertar, limpiar y acompañar el día.',
     items: [
-      { name: 'Tesoro', desc: 'Yerba mate con hierbas y magia. Energizante y desintoxicante.', price: 20000, img: 'assets/images/tesoro-foto.jpg', fit: 'cover' },
-      { name: 'Pancha Kofi', desc: 'Flecha de café. Granos de Brasil y especias indias.', price: 30000, img: 'assets/images/pancha-kofi.png', fit: 'contain' },
-      { name: 'Kefir', desc: 'Probiótico. Mejora la digestión y la absorción de nutrientes.', price: 15000, img: 'assets/images/kefir.png', fit: 'cover' },
+      { name: 'Tesoro', desc: 'Energético · Desintoxicante. Mezcla de Hierbas Nutricionales con base de Yerba Mate. Favorece la Digestión, Circulación, Respiración y Relajación.', price: 20000, img: 'assets/images/tesoro-foto.jpg', fit: 'cover' },
+      { name: 'Pancha Kofi', desc: 'Flecha de Café · Puro y Natural. Granos de Brasil, Especias Indias. Molido y Aromático.', price: 30000, img: 'assets/images/pancha-kofi.png', fit: 'contain' },
+      { name: 'Kefir', desc: 'Es un Probiótico que mejora la Flora Intestinal. Ayuda a fortalecer el Sistema Inmunológico, tiene propiedades Antibióticas y Antibacterianas y reduce el Colesterol y la Presión Arterial. Mejora la Digestión y la Absorción de Nutrientes.', price: 15000, img: 'assets/images/kefir.png', fit: 'cover' },
       { name: 'Soham Té', desc: 'Jengibre, hinojo y magia.', price: 10000, img: '' },
       { name: 'Ginger Shots', desc: 'Jengibre, cúrcuma, pimienta y limón.', price: 10000, img: '' },
       { name: 'Jaman Shot', desc: 'Hibiscus, chía, sal marina, naranja y limón.', price: 8000, img: '' },
@@ -41,7 +41,7 @@ const SECTIONS = [
       { name: 'Miel Pura', desc: '100% natural.', price: 12000, img: '' },
       { name: 'Crackers', desc: 'Harina de almendras, lino, chía, sésamo y magia. Dulces y saladas.', price: 12000, img: '' },
       { name: 'Trufas', desc: 'Frutos húmedos y secos, chocolate y magia. Por tres.', price: 12000, img: '' },
-      { name: 'Churna', desc: 'Curry ayurvédico. Balancea los seis sabores.', price: 20000, img: 'assets/images/churna.png', fit: 'contain' },
+      { name: 'Churna', desc: 'Mezcla de Especias. Balancea los 6 Sabores: Dulce, Salado, Amargo, Acido, Astringente y Picante.', price: 20000, img: 'assets/images/churna.png', fit: 'contain' },
       { name: 'Mix de Semillas', desc: 'Mezcla de semillas seleccionadas.', price: 8000, img: '' },
       { name: 'Humus', desc: 'Garbanzo, zanahoria o berenjena.', price: 8000, img: '' },
     ],
@@ -52,11 +52,13 @@ const SECTIONS = [
     short: 'Aromas',
     note: 'Aquietar los sentidos y habitar la pausa.',
     items: [
-      { name: 'Noni Noni', desc: 'Almohadillas de descanso para párpados. Lavanda y lino.', price: 20000, img: 'assets/images/noni-noni.png', fit: 'contain' },
-      { name: 'Elixires', desc: 'Aceites esenciales para los siete chakras principales.', price: 30000, img: 'assets/images/elixires.png', fit: 'cover' },
+      { name: 'Noni Noni', desc: 'Almohadilla de descanso para párpados. Aroma Lavanda.', price: 20000, img: 'assets/images/noni-noni.png', fit: 'contain' },
+      { name: 'Elixires', desc: 'Aceites Esenciales Puros, combinados especialmente para Estimular y Balancear cada Chakra Principal en nuestro Cuerpo. Son 7 Aromas seleccionados según las características de cada centro Energético. Los Aromas nos conectan con nuestro ESTAR PRESENTES.', price: 30000, img: 'assets/images/elixires.png', fit: 'cover' },
       { name: 'Aceites Esenciales', desc: 'Un solo aroma, puro.', price: 30000, img: '' },
-      { name: 'Chuf Chuf', desc: 'Aromatiza ambientes y ropa.', price: 12000, img: 'assets/images/chuf-chuf.png', fit: 'contain' },
-      { name: 'Sucundum', desc: 'Solución granulada para axilas. Aroma lavanda.', price: 10000, img: 'assets/images/sucundum.png', fit: 'contain' },
+      { name: 'Chuf Chuf', desc: 'Solución a base de Alcohol Etílico. Aromatiza Ambientes y Telas.', price: 12000, img: 'assets/images/chuf-chuf.png', fit: 'contain' },
+      { name: 'Sucundum', desc: 'Solución granulada para axilas, aroma lavanda.', price: 10000, img: 'assets/images/sucundum.png', fit: 'contain' },
+      // By Benares: sin precio todavía (price: null → se muestra "Consultar precio" y el botón abre WhatsApp).
+      { name: 'By Benares', desc: 'Artesanos en Movimiento. Productos nobles hechos en INDIA. Lanas y Linos bordados.', price: null, img: 'assets/images/by-benares.jpg', fit: 'cover' },
     ],
   },
 ];
@@ -183,8 +185,11 @@ function renderCatalog() {
             <h3>${esc(p.name)}</h3>
             <p class="mn-card-desc">${esc(p.desc)}</p>
             <div class="mn-card-foot">
-              <span class="mn-price">${money(p.price)}</span>
-              <button type="button" class="mn-add" data-name="${esc(p.name)}" data-price="${p.price}">Agregar +</button>
+              ${p.price == null
+                ? `<span class="mn-price mn-price-ask">Consultar precio</span>
+              <a class="mn-add" href="${waLink('Hola Mouna! Quería consultar por ' + p.name + '.')}" target="_blank" rel="noopener">Consultar</a>`
+                : `<span class="mn-price">${money(p.price)}</span>
+              <button type="button" class="mn-add" data-name="${esc(p.name)}" data-price="${p.price}">Agregar +</button>`}
             </div>
           </article>`;
         }).join('')}
